@@ -1,0 +1,13 @@
+{
+  "layer": "model",
+  "total": 10,
+  "precision": 1.0,
+  "recall": 1.0,
+  "reject_rate": 1.0,
+  "thresholds": {
+    "precision_min": 0.85,
+    "recall_min": 0.8
+  },
+  "threshold_reason": "语义类比硬检难（需理解医嘱自然语言），门槛略低于硬检层",
+  "not_mixed_with_hard_check": true
+}

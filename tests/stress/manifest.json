@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-15T19:49:22",
+  "seed": 20261122,
+  "patients": 600,
+  "charge_rows": 5413,
+  "settlement_months": 2,
+  "sha256": "f5dd20f269a3d32425da5faa182b0716a530faff833946e8ae98cdab8cb1640d",
+  "used_for_pass_judgement": false,
+  "note": "生成数据只作压力与鲁棒性，不参与通过判定；不得据其声称准确率。"
+}

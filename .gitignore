@@ -1,0 +1,32 @@
+# 运行期产物（不随仓库发布）
+out/
+data/
+logs/
+*.log
+*.tmp
+*.temp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 凭据与本地状态
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+.DS_Store
+
+# 注意：qrcode.jpg 与 docs/（含 concepts/ 与 screenshots/）必须随仓库发布，不得在此排除

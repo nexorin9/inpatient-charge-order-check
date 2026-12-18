@@ -1,0 +1,119 @@
+{
+  "layer": "hard_check",
+  "total": 52,
+  "precision": 1.0,
+  "recall": 0.9167,
+  "reject_rate": 1.0,
+  "false_positive_rate": 0.0,
+  "thresholds": {
+    "precision_min": 0.9,
+    "recall_min": 0.85,
+    "reject_rate_min": 0.8,
+    "false_positive_max": 0.15
+  },
+  "unmet": [],
+  "misclassified": [
+    {
+      "case_id": "G-pos-021",
+      "expected": "overcharge_daily_days",
+      "actual": "unclassified",
+      "reason": "期望=overcharge_daily_days 实际=unclassified｜按日计费 5 天 > 住院 3 天"
+    },
+    {
+      "case_id": "G-pos-022",
+      "expected": "overcharge_daily_days",
+      "actual": "unclassified",
+      "reason": "期望=overcharge_daily_days 实际=unclassified｜按日计费 6 天 > 住院 3 天"
+    },
+    {
+      "case_id": "G-neg-013",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜出院次日补记费用在宽限窗口内，不算越界"
+    },
+    {
+      "case_id": "G-neg-014",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜按日计费天数等于住院天数，不算超标准"
+    },
+    {
+      "case_id": "G-neg-015",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜药品有有效医嘱，不算无医嘱"
+    },
+    {
+      "case_id": "G-neg-016",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜自费项目按自费结算，未纳入医保，不算非目录违规"
+    },
+    {
+      "case_id": "G-neg-017",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜医嘱已通过审核，收费合规"
+    },
+    {
+      "case_id": "G-neg-018",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜缺内涵字典却拆项收费（争议裁定：不可判定归应判不出）"
+    },
+    {
+      "case_id": "G-neg-020",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜诊疗项目非药品分类，无 order_no 不触发 R10"
+    },
+    {
+      "case_id": "G-neg-021",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 1"
+    },
+    {
+      "case_id": "G-neg-022",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 2"
+    },
+    {
+      "case_id": "G-neg-023",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 3"
+    },
+    {
+      "case_id": "G-neg-024",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 4"
+    },
+    {
+      "case_id": "G-neg-025",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 5"
+    },
+    {
+      "case_id": "G-neg-026",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 6"
+    },
+    {
+      "case_id": "G-neg-027",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 7"
+    },
+    {
+      "case_id": "G-neg-028",
+      "expected": "no_action",
+      "actual": "unclassified",
+      "reason": "期望=no_action 实际=unclassified｜合规常规费用样例 8"
+    }
+  ]
+}

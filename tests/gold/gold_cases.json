@@ -1,0 +1,3092 @@
+[
+  {
+    "case_id": "G-pos-001",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P01",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-25 08:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "charge_date_out_of_range",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "费用发生晚于出院加宽限窗口（补传费用）"
+  },
+  {
+    "case_id": "G-pos-002",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P02",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-01 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "charge_date_out_of_range",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "费用发生早于入院时刻"
+  },
+  {
+    "case_id": "G-pos-003",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P03a",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-28 10:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P03b",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-28 10:05:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "charge_date_out_of_range",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "一次性补传整批费用明细"
+  },
+  {
+    "case_id": "G-pos-004",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P04",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-12-02 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "charge_date_out_of_range",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "跨月结算期间费用日期越界"
+  },
+  {
+    "case_id": "G-pos-005",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P05",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "80.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "above_guide_price",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "单项收费超过政府最高指导价"
+  },
+  {
+    "case_id": "G-pos-006",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P06",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "50.01",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "above_guide_price",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "超指导价金额差 1 分也命中"
+  },
+  {
+    "case_id": "G-pos-007",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P07",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "乙",
+          "amount": "12.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "3.50",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "above_guide_price",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.3 政府指导价",
+      "出处": "domain/corpus/regulation/hosp_fixed_mgmt_no2_医疗机构医疗保障定点管理暂行办法医保局2号令.html"
+    },
+    "is_negative": false,
+    "notes": "耗材超政府限价"
+  },
+  {
+    "case_id": "G-pos-008",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P08",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "300.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "120.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "above_guide_price",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "大额超指导价"
+  },
+  {
+    "case_id": "G-pos-009",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P09",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": false,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "out_of_catalog",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-1",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "自费项目纳入医保结算"
+  },
+  {
+    "case_id": "G-pos-010",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P10",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "乙",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": false,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "out_of_catalog",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-1",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "限工伤项目串换纳入基本医保"
+  },
+  {
+    "case_id": "G-pos-011",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P11",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "9999999999",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": false,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "out_of_catalog",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§4-1",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "目录外耗材收费"
+  },
+  {
+    "case_id": "G-pos-012",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P12",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "待审核",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "待审核"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unapproved_order_charge",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第四条",
+      "出处": "domain/corpus/prescribing/rx_review_interpretation_处方审核规范解读审方规则来源要求.html"
+    },
+    "is_negative": false,
+    "notes": "医嘱未通过审核已收费"
+  },
+  {
+    "case_id": "G-pos-013",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P13",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已停用",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已停用"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unapproved_order_charge",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第四条",
+      "出处": "domain/corpus/prescribing/rx_review_interpretation_处方审核规范解读审方规则来源要求.html"
+    },
+    "is_negative": false,
+    "notes": "医嘱已停用但仍收费"
+  },
+  {
+    "case_id": "G-pos-014",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P14",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "未审核",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "未审核"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unapproved_order_charge",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第四条",
+      "出处": "domain/corpus/prescribing/rx_review_interpretation_处方审核规范解读审方规则来源要求.html"
+    },
+    "is_negative": false,
+    "notes": "医生口头医嘱未审核已计费"
+  },
+  {
+    "case_id": "G-pos-015",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P15",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "drug_without_order",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第十八条",
+      "出处": "domain/corpus/regulation/drug_usage_mgmt_no1_基本医疗保险用药管理暂行办法医保局1号令.html"
+    },
+    "is_negative": false,
+    "notes": "药品费用无对应医嘱"
+  },
+  {
+    "case_id": "G-pos-016",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P16",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "乙",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "drug_without_order",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第十八条",
+      "出处": "domain/corpus/regulation/drug_usage_mgmt_no1_基本医疗保险用药管理暂行办法医保局1号令.html"
+    },
+    "is_negative": false,
+    "notes": "乙类药品无医嘱"
+  },
+  {
+    "case_id": "G-pos-017",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P17",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "drug_without_order",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第十八条",
+      "出处": "domain/corpus/regulation/drug_usage_mgmt_no1_基本医疗保险用药管理暂行办法医保局1号令.html"
+    },
+    "is_negative": false,
+    "notes": "药品无医嘱且无执行记录（强阳性）"
+  },
+  {
+    "case_id": "G-pos-018",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P18",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "fabricated_service",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "有费用无医嘱无执行记录"
+  },
+  {
+    "case_id": "G-pos-019",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P19",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "虚构检查项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "fabricated_service",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "虚构检查项目收费"
+  },
+  {
+    "case_id": "G-pos-020",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P20",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "fabricated_service",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第40条第3项",
+      "出处": "domain/corpus/regulation/regulation_735_医疗保障基金使用监督管理条例.html"
+    },
+    "is_negative": false,
+    "notes": "无治疗设备虚构项目收费"
+  },
+  {
+    "case_id": "G-pos-021",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P21-2",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-02 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P21-3",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-03 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P21-4",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-04 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P21-5",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-05 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P21-6",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-06 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-05 10:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "overcharge_daily_days",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.3 按日计费天数",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "按日计费 5 天 > 住院 3 天"
+  },
+  {
+    "case_id": "G-pos-022",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P22-2",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-02 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P22-3",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-03 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P22-4",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-04 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P22-5",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-05 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P22-6",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-06 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P22-7",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-07 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-05 10:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "overcharge_daily_days",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "§3.3 按日计费天数",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": false,
+    "notes": "按日计费 6 天 > 住院 3 天"
+  },
+  {
+    "case_id": "G-pos-023",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P23",
+          "order_no": "O-001",
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": null,
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "existence_mismatch",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第十五条",
+      "出处": "domain/corpus/regulation/regulation_735_医疗保障基金使用监督管理条例.html"
+    },
+    "is_negative": false,
+    "notes": "费用有医嘱但执行记录与医嘱时间倒挂且无有效执行"
+  },
+  {
+    "case_id": "G-pos-024",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-P24",
+          "order_no": "O-001",
+          "execution_no": "EX-INVALID-FORMAT",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-INVALID-FORMAT",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "existence_mismatch",
+      "severity": "error"
+    },
+    "expected_basis": {
+      "条款号": "第十五条",
+      "出处": "domain/corpus/regulation/regulation_735_医疗保障基金使用监督管理条例.html"
+    },
+    "is_negative": false,
+    "notes": "执行记录号无法解析回源行"
+  },
+  {
+    "case_id": "G-neg-001",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N01",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "缺院内价格项目内涵表，R2/R3 不可判定"
+  },
+  {
+    "case_id": "G-neg-002",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N02",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "缺频次上限字典，R7 不产出"
+  },
+  {
+    "case_id": "G-neg-003",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N03",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-20 23:30:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "§4-6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "出院当日 23:30 收费，在宽限窗口内（争议裁定：正常）"
+  },
+  {
+    "case_id": "G-neg-004",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N04a",
+          "order_no": "O-DUP",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N04b",
+          "order_no": "O-DUP",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-DUP",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-DUP",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "医嘱一对多歧义，拒绝判定不取第一条"
+  },
+  {
+    "case_id": "G-neg-005",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N05",
+          "order_no": null,
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "缺 order_no 且时间窗匹配多条执行记录 → 歧义"
+  },
+  {
+    "case_id": "G-neg-006",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N06",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": null,
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "缺政府指导价字典，R8 不产出"
+  },
+  {
+    "case_id": "G-neg-007",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N07",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "缺三大目录版本，R6 限定支付不可判定"
+  },
+  {
+    "case_id": "G-neg-008",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N08",
+          "order_no": null,
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "无医嘱但有执行记录（R4 弱阳性交模型，硬检拒判）"
+  },
+  {
+    "case_id": "G-neg-009",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N09",
+          "order_no": "O-001",
+          "execution_no": null,
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "执行记录缺失只出 WARNING 不定性为未执行"
+  },
+  {
+    "case_id": "G-neg-010",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N10",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "50.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "金额相同不超指导价，边界相等不命中"
+  },
+  {
+    "case_id": "G-neg-011",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N11",
+          "order_no": null,
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/corpus/regulation/drug_usage_mgmt_no1_基本医疗保险用药管理暂行办法医保局1号令.html"
+    },
+    "is_negative": true,
+    "notes": "药品无医嘱但执行记录存在（争议裁定：弱阳性）"
+  },
+  {
+    "case_id": "G-neg-012",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N12",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-02 09:30:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "unclassified",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "入院当日费用在宽限窗口边缘，人工裁定不判"
+  },
+  {
+    "case_id": "G-neg-013",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N13",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-21 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "出院次日补记费用在宽限窗口内，不算越界"
+  },
+  {
+    "case_id": "G-neg-014",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N14-2",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-02 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N14-3",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-03 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        },
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N14-4",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-04 09:00:00",
+          "daily_flag": true,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        },
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        },
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-05 10:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "按日计费天数等于住院天数，不算超标准"
+  },
+  {
+    "case_id": "G-neg-015",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N15",
+          "order_no": "O-OK",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-OK",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/corpus/regulation/drug_usage_mgmt_no1_基本医疗保险用药管理暂行办法医保局1号令.html"
+    },
+    "is_negative": true,
+    "notes": "药品有有效医嘱，不算无医嘱"
+  },
+  {
+    "case_id": "G-neg-016",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N16",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "自费",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": false,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "自费项目按自费结算，未纳入医保，不算非目录违规"
+  },
+  {
+    "case_id": "G-neg-017",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N17",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "第四条",
+      "出处": "domain/corpus/prescribing/rx_review_interpretation_处方审核规范解读审方规则来源要求.html"
+    },
+    "is_negative": true,
+    "notes": "医嘱已通过审核，收费合规"
+  },
+  {
+    "case_id": "G-neg-018",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N18",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "§3.3",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "缺内涵字典却拆项收费（争议裁定：不可判定归应判不出）"
+  },
+  {
+    "case_id": "G-neg-019",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N19",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "20.00",
+          "charge_time": "2026-11-30 23:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "§4-6",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "结算期间跨月但费用日期在住院范围内"
+  },
+  {
+    "case_id": "G-neg-020",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N20",
+          "order_no": null,
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "诊疗",
+          "amount": "20.00",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "诊疗项目非药品分类，无 order_no 不触发 R10"
+  },
+  {
+    "case_id": "G-neg-021",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N021",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 1"
+  },
+  {
+    "case_id": "G-neg-022",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N022",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 2"
+  },
+  {
+    "case_id": "G-neg-023",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N023",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 3"
+  },
+  {
+    "case_id": "G-neg-024",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N024",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 4"
+  },
+  {
+    "case_id": "G-neg-025",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N025",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 5"
+  },
+  {
+    "case_id": "G-neg-026",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N026",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 6"
+  },
+  {
+    "case_id": "G-neg-027",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N027",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 7"
+  },
+  {
+    "case_id": "G-neg-028",
+    "input": {
+      "fee_rows": [
+        {
+          "encounter_no": "IP-EXAMPLE-0001",
+          "charge_no": "ZD-N028",
+          "order_no": "O-001",
+          "execution_no": "EX-001",
+          "item_code": "0101010001",
+          "item_name": "常规诊疗项目",
+          "class_code": "甲",
+          "amount": "18.60",
+          "charge_time": "2026-11-10 09:00:00",
+          "daily_flag": false,
+          "is_in_catalog": true,
+          "guide_price": "50.00",
+          "order_status": "已通过",
+          "order_start": "2026-11-10 08:00:00",
+          "order_stop": null,
+          "execution_time": "2026-11-10 08:30:00",
+          "admittime": "2026-11-02 10:00:00",
+          "dischtime": "2026-11-20 11:00:00",
+          "settlement_period": "2026-11"
+        }
+      ],
+      "order_rows": [
+        {
+          "order_no": "O-001",
+          "order_status": "已通过"
+        }
+      ],
+      "execution_rows": [
+        {
+          "execution_no": "EX-001",
+          "execution_time": "2026-11-10 08:30:00"
+        }
+      ],
+      "encounter": {
+        "admittime": "2026-11-02 10:00:00",
+        "dischtime": "2026-11-20 11:00:00"
+      }
+    },
+    "expected_verdict": {
+      "label": "no_action",
+      "severity": "warning"
+    },
+    "expected_basis": {
+      "条款号": "—",
+      "出处": "domain/rules/医保违规负面清单.md"
+    },
+    "is_negative": true,
+    "notes": "合规常规费用样例 8"
+  }
+]
